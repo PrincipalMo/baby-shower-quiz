@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Baby Shower Style Quiz</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f5f3;
+  padding: 20px;
+}
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+button {
+  padding: 12px;
+  margin-top: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #b76e79;
+  color: white;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Baby Shower Style Quiz</h1>
+  <p>Answer a few questions to find your perfect vibe.</p>
+
+  <div id="quiz">
+    <p><strong>1. What vibe do you prefer?</strong></p>
+    <button onclick="answer('minimal')">Calm & Minimal</button>
+    <button onclick="answer('romantic')">Soft & Elegant</button>
+    <button onclick="answer('playful')">Fun & Colorful</button>
+    <button onclick="answer('luxe')">Bold & Luxe</button>
+  </div>
+
+  <div id="result" style="display:none;">
+    <h2>Your Style:</h2>
+    <p id="output"></p>
+  </div>
+</div>
+
+<script>
+let scores = {
+  minimal: 0,
+  romantic: 0,
+  playful: 0,
+  luxe: 0
+};
+
+function answer(type) {
+  scores[type]++;
+  showResult();
+}
+
+function showResult() {
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  let max = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+  let results = {
+    minimal: "Minimalist Modern – clean, calm, and effortless",
+    romantic: "Soft Romantic – warm, elegant, and love-filled",
+    playful: "Playful Whimsical – joyful, bright, and creative",
+    luxe: "Bold Luxe – dramatic, rich, and unforgettable"
+  };
+
+  document.getElementById("output").innerText = results[max];
+}
+</script>
+
+</body>
+</html>
